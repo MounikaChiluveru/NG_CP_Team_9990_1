@@ -1,0 +1,30 @@
+# Maven & Java build outputs
+target/
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+
+# Uploaded runtime files
+uploads/
+backend/uploads/
+backend/target/test-uploads/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment overrides
+.env
+application-local.properties

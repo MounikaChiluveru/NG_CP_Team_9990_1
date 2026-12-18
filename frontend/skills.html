@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Exchange — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h2 class="mb-1"><i class="bi bi-mortarboard text-teal me-2"></i>Skill Exchange</h2>
+          <p class="text-muted-kl mb-0">Teach online or offline (+15 credits), showcase demonstration videos, or book a session (-10 credits).</p>
+        </div>
+        <button class="btn btn-teal" id="btn-open-new-skill"><i class="bi bi-plus-circle me-1"></i>Offer a Skill</button>
+      </div>
+
+      <!-- Safety Guidelines -->
+      <div class="kl-card p-3 mb-4 bg-cream-soft border">
+        <div class="d-flex justify-content-between align-items-center">
+          <strong class="text-forest small"><i class="bi bi-shield-check text-teal me-1"></i>Skill Exchange Safety Guidelines</strong>
+          <button class="btn btn-sm btn-link text-teal text-decoration-none p-0" type="button" data-bs-toggle="collapse" data-bs-target="#skillSafetyCollapse">View / Hide</button>
+        </div>
+        <div class="collapse show mt-2 small text-muted-kl" id="skillSafetyCollapse">
+          <ul class="mb-2 ps-3">
+            <li>Inspect teacher profiles, portfolios, certificates, demo videos, and verified reviews before requesting sessions.</li>
+            <li>Never share passwords, OTPs, bank details, or private personal information.</li>
+            <li>Use <strong>KindLink Messages</strong> to coordinate, confirm mode/duration/topic before attending, and report inappropriate behaviour.</li>
+            <li>For offline/in-person sessions, choose a public venue (campus/library/cafe) and involve a trusted adult or peer where appropriate.</li>
+          </ul>
+          <div class="text-muted" style="font-size:0.78rem;">Note: Safety guidelines support safe community learning and do not constitute institutional background verification or insurance.</div>
+        </div>
+      </div>
+
+      <ul class="nav nav-pills mb-4 gap-2" id="skillTabs">
+        <li class="nav-item"><button class="nav-link active" data-tab="browse">Browse Skills</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="teaching">Incoming Requests (Teaching)</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="learning">My Learning Sessions</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="myskills">My Skill Listings</button></li>
+      </ul>
+
+      <div class="kl-card p-3 mb-4" id="skill-filter-bar">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <div class="input-group">
+              <input type="text" id="skill-filter-kw" class="form-control" placeholder="Search skills, languages, videos (e.g., Java, Figma)...">
+              <button class="btn btn-outline-sage" type="button" id="skill-voice-btn" title="Search by Voice">
+                <i class="bi bi-mic-fill me-1"></i><span class="d-none d-md-inline">Voice</span>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select id="skill-filter-cat" class="form-select">
+              <option value="">All Skill Categories</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select id="skill-filter-mode" class="form-select">
+              <option value="">All Modes</option>
+              <option value="ONLINE">Online</option>
+              <option value="OFFLINE">Offline</option>
+              <option value="BOTH">Online &amp; Offline</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button class="btn btn-sage" id="btn-search-skills"><i class="bi bi-search me-1"></i>Search</button>
+          </div>
+        </div>
+        <div id="skill-voice-status" class="d-none"></div>
+      </div>
+
+      <div id="skill-content-area" class="row g-3">
+        <div class="col-12 text-center py-5 text-muted">Loading skills...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Offer / Edit Skill Modal -->
+  <div class="modal fade" id="newSkillModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="skill-modal-title"><i class="bi bi-mortarboard text-teal me-2"></i>Offer a Skill to Teach</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="create-skill-form">
+          <input type="hidden" id="skill-edit-id">
+          <div class="modal-body">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Skill Title</label>
+                <input type="text" id="skill-title" class="form-control" placeholder="e.g., Java Spring Boot Basics" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Category</label>
+                <select id="skill-category" class="form-select" required></select>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Experience Level</label>
+                <select id="skill-level" class="form-select">
+                  <option value="BEGINNER">BEGINNER</option>
+                  <option value="INTERMEDIATE" selected>INTERMEDIATE</option>
+                  <option value="ADVANCED">ADVANCED</option>
+                  <option value="EXPERT">EXPERT</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Teaching Mode</label>
+                <select id="skill-mode" class="form-select">
+                  <option value="BOTH" selected>Online &amp; Offline (Both)</option>
+                  <option value="ONLINE">Online Only</option>
+                  <option value="OFFLINE">Offline (In-Person)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Teaching Language</label>
+                <input type="text" id="skill-language" class="form-control" value="English" placeholder="e.g., English, Hindi">
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Session Duration</label>
+                <input type="text" id="skill-duration" class="form-control" value="60 mins" placeholder="e.g., 45 mins">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Availability</label>
+                <input type="text" id="skill-availability" class="form-control" placeholder="e.g., Weekends 2-5 PM">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Skills Wanted in Return</label>
+                <input type="text" id="skill-wanted" class="form-control" placeholder="e.g., Figma or KindCredits">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Session Description</label>
+              <textarea id="skill-desc" class="form-control" rows="3" minlength="10" placeholder="Explain what learners will gain and how sessions work..." required></textarea>
+            </div>
+
+            <!-- Skill Video Showcase Upload -->
+            <div class="border rounded-3 p-3 bg-cream-soft">
+              <h6 class="fw-bold mb-2"><i class="bi bi-camera-video text-teal me-2"></i>Skill Demonstration Video (Optional)</h6>
+              <p class="small text-muted-kl mb-3">Upload a short prerecorded clip (MP4, WebM, MOV up to 25 MB) showing your teaching style.</p>
+              <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Video Title</label>
+                  <input type="text" id="skill-video-title" class="form-control form-control-sm" placeholder="e.g., 2-min Java REST API Demo">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Optional Thumbnail (PNG/JPG/WEBP)</label>
+                  <input type="file" id="skill-thumb-file" class="form-control form-control-sm" accept="image/png,image/jpeg,image/webp">
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Demonstration Video File</label>
+                <div class="d-flex gap-2 align-items-center">
+                  <input type="file" id="skill-video-file" class="form-control form-control-sm" accept="video/mp4,video/webm,video/quicktime">
+                  <button type="button" id="btn-clear-video-file" class="btn btn-sm btn-light border d-none">Clear</button>
+                </div>
+              </div>
+              <div id="skill-video-preview-wrap" class="d-none mt-2">
+                <div class="small fw-semibold text-sage mb-1">Video Preview:</div>
+                <video id="skill-video-preview" class="w-100 rounded-3 border bg-dark" style="max-height:220px;" controls></video>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="skill-video-visible" checked>
+                <label class="form-check-label small fw-semibold" for="skill-video-visible">Make demonstration video visible to learners</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-teal" id="skill-submit-btn">Publish Skill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Detail & Video Player Modal -->
+  <div class="modal fade" id="skillDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="sd-title">Skill Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="sd-body">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Skill Session Modal -->
+  <div class="modal fade" id="requestSkillModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Request a Skill Session</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="request-skill-form">
+          <div class="modal-body">
+            <input type="hidden" id="req-skill-id">
+            <div class="alert alert-info small py-2">Booking deducts <strong>10 KindCredits</strong> (refunded if declined).</div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Preferred Learning Mode</label>
+              <select id="req-skill-mode" class="form-select" required>
+                <option value="ONLINE">Online (Coordinate meeting via Messages)</option>
+                <option value="OFFLINE">Offline (Meet at agreed public location)</option>
+              </select>
+              <div class="form-text small" id="req-mode-hint"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Preferred Date &amp; Time</label>
+              <input type="text" id="req-skill-date" class="form-control" placeholder="e.g., Saturday 11:00 AM" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Skill You Can Offer in Return (Optional)</label>
+              <input type="text" id="req-skill-offer" class="form-control" placeholder="e.g., Graphic Design / Figma review">
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-semibold">Message to Teacher</label>
+              <textarea id="req-skill-msg" class="form-control" rows="3" placeholder="Share your current level and learning goals..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-sage">Send Session Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/voice-search.js"></script>
+  <script src="./js/skills.js"></script>
+</body>
+</html>

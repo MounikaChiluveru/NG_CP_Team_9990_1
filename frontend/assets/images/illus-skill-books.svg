@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <rect width="180" height="120" rx="20" fill="#e5f1ef"/>
+  <circle cx="142" cy="28" r="14" fill="#fff4db"/>
+  <!-- Stack of books -->
+  <rect x="34" y="76" width="84" height="16" rx="5" fill="#5c7a67"/>
+  <rect x="42" y="80" width="54" height="4" rx="2" fill="#dce8df"/>
+  <rect x="42" y="58" width="74" height="16" rx="5" fill="#45827c"/>
+  <rect x="50" y="62" width="44" height="4" rx="2" fill="#e5f1ef"/>
+  <!-- Graduation / Lightbulb accent -->
+  <path d="M56 36L90 22L124 36L90 50L56 36Z" fill="#243b2f"/>
+  <rect x="74" y="42" width="32" height="12" rx="4" fill="#476351"/>
+  <path d="M120 38V54" stroke="#e9b949" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="56" r="4" fill="#e9b949"/>
+  <!-- Small mug with pencil -->
+  <rect x="128" y="64" width="22" height="28" rx="5" fill="#ffffff" stroke="#9ec0ba" stroke-width="2"/>
+  <path d="M137 64L142 46" stroke="#d98b6c" stroke-width="4" stroke-linecap="round"/>
+</svg>

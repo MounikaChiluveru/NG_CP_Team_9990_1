@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="560" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f3ea"/>
+      <stop offset="100%" stop-color="#e5f1ef"/>
+    </linearGradient>
+    <linearGradient id="sageHill" x1="0" y1="240" x2="560" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dce8df"/>
+      <stop offset="100%" stop-color="#c6d9cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="360" rx="28" fill="url(#bgGrad)"/>
+  <!-- Soft decorative circles -->
+  <circle cx="96" cy="74" r="34" fill="#fff4db"/>
+  <circle cx="468" cy="64" r="24" fill="#e8efe9"/>
+  <circle cx="496" cy="112" r="10" fill="#d7ebe8"/>
+  <!-- Soft rolling ground -->
+  <path d="M0 282C110 248 215 256 308 278C404 300 486 270 560 250V360H0V282Z" fill="url(#sageHill)"/>
+  <path d="M0 308C140 288 260 322 400 302C472 292 520 298 560 310V360H0V308Z" fill="#b7cfc0" opacity="0.55"/>
+
+  <!-- Community house on left -->
+  <g transform="translate(46,132)">
+    <rect x="14" y="48" width="112" height="82" rx="10" fill="#ffffff" stroke="#cbd9ce" stroke-width="2"/>
+    <path d="M4 54L70 8L136 54H4Z" fill="#5c7a67"/>
+    <rect x="54" y="84" width="32" height="46" rx="6" fill="#45827c"/>
+    <rect x="26" y="66" width="22" height="22" rx="4" fill="#e5f1ef" stroke="#9ec0ba" stroke-width="1.5"/>
+    <rect x="92" y="66" width="22" height="22" rx="4" fill="#e5f1ef" stroke="#9ec0ba" stroke-width="1.5"/>
+    <circle cx="70" cy="34" r="7" fill="#fff4db"/>
+  </g>
+
+  <!-- Potted plant & bookshelf on right -->
+  <g transform="translate(414,158)">
+    <rect x="34" y="48" width="66" height="62" rx="10" fill="#ffffff" stroke="#cbd9ce" stroke-width="2"/>
+    <!-- Stacked books -->
+    <rect x="44" y="34" width="44" height="12" rx="4" fill="#45827c"/>
+    <rect x="48" y="21" width="36" height="12" rx="4" fill="#e9b949"/>
+    <rect x="42" y="8" width="48" height="12" rx="4" fill="#5c7a67"/>
+    <!-- Plant pot -->
+    <path d="M4 96H34L30 124H8L4 96Z" fill="#d98b6c"/>
+    <path d="M19 96V70" stroke="#476351" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="11" cy="74" rx="10" ry="6" transform="rotate(-25 11 74)" fill="#5c7a67"/>
+    <ellipse cx="27" cy="72" rx="10" ry="6" transform="rotate(25 27 72)" fill="#45827c"/>
+    <ellipse cx="19" cy="60" rx="7" ry="11" fill="#7aa088"/>
+  </g>
+
+  <!-- Flat illustrated person A (left center, offering books) -->
+  <g transform="translate(178,136)">
+    <circle cx="42" cy="30" r="20" fill="#f3c6a5"/>
+    <path d="M22 28C22 14 34 6 46 8C58 10 64 18 62 30C54 22 32 22 22 28Z" fill="#243b2f"/>
+    <path d="M16 98C16 70 26 56 42 56C58 56 68 70 68 98V134H16V98Z" fill="#5c7a67"/>
+    <path d="M24 134V162M56 134V162" stroke="#243b2f" stroke-width="10" stroke-linecap="round"/>
+    <!-- Outstretched arm holding book -->
+    <path d="M62 78L102 88" stroke="#f3c6a5" stroke-width="10" stroke-linecap="round"/>
+    <rect x="88" y="70" width="32" height="22" rx="4" fill="#45827c"/>
+    <rect x="92" y="74" width="24" height="5" rx="2" fill="#fbf9f4"/>
+  </g>
+
+  <!-- Flat illustrated person B (right center, sharing plant/tools) -->
+  <g transform="translate(292,138)">
+    <circle cx="44" cy="30" r="20" fill="#e6b08a"/>
+    <path d="M23 26C25 11 38 4 52 7C63 9 67 20 65 30C56 20 33 21 23 26Z" fill="#3a4d42"/>
+    <path d="M18 96C18 68 28 55 44 55C60 55 70 68 70 96V132H18V96Z" fill="#45827c"/>
+    <path d="M30 132V160M58 132V160" stroke="#243b2f" stroke-width="10" stroke-linecap="round"/>
+    <!-- Outstretched arm -->
+    <path d="M24 78L-12 90" stroke="#e6b08a" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating KindCredit Coin & Heart badge in center top -->
+  <g transform="translate(244,44)">
+    <rect x="0" y="0" width="72" height="72" rx="22" fill="#ffffff" stroke="#cbd9ce" stroke-width="2"/>
+    <circle cx="36" cy="36" r="20" fill="#fff4db" stroke="#e9b949" stroke-width="2.5"/>
+    <path d="M36 25C32 25 29 28 29 31.5C29 36.5 43 35.5 43 40.5C43 44 40 46.5 36 46.5C32 46.5 29.5 44.5 29 42M36 21V50" stroke="#9b6b08" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small floating sparkle leaves -->
+  <path d="M188 94C194 84 206 82 212 90C205 98 195 100 188 94Z" fill="#7aa088"/>
+  <path d="M352 96C359 86 371 85 376 93C369 101 359 102 352 96Z" fill="#45827c"/>
+</svg>

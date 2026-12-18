@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <rect width="180" height="120" rx="20" fill="#e8efe9"/>
+  <circle cx="42" cy="32" r="14" fill="#fff4db"/>
+  <circle cx="144" cy="88" r="18" fill="#d7ebe8"/>
+  <!-- Helping hands -->
+  <path d="M34 74C46 60 64 58 78 68L92 78C96 81 95 88 89 89L66 89" fill="#f3c6a5" stroke="#5c7a67" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M146 64C134 50 116 48 102 58L88 68C84 71 85 78 91 79L114 79" fill="#e6b08a" stroke="#243b2f" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sprouting plant heart above hands -->
+  <path d="M90 56V32" stroke="#476351" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="78" cy="36" rx="12" ry="7" transform="rotate(-24 78 36)" fill="#5c7a67"/>
+  <ellipse cx="102" cy="34" rx="12" ry="7" transform="rotate(24 102 34)" fill="#45827c"/>
+  <circle cx="90" cy="22" r="6" fill="#e9b949"/>
+</svg>

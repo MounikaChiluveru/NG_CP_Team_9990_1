@@ -1,0 +1,27 @@
+/* Authentication pages (login.html & register.html) */
+.kl-auth-wrapper {
+  min-height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+}
+
+.kl-auth-card {
+  background-color: var(--kl-white);
+  border: 1px solid var(--kl-border);
+  border-radius: 20px;
+  box-shadow: var(--kl-shadow);
+  padding: 2.25rem;
+}
+
+.kl-demo-box {
+  background-color: var(--kl-cream-soft);
+  border: 1px dashed var(--kl-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.kl-demo-box .btn {
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

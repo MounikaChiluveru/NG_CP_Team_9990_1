@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Welcome & Quick Access -->
+      <div class="kl-dash-banner p-4 mb-4 kl-fade-in">
+        <div class="row align-items-center gy-3">
+          <div class="col-lg-7 d-flex align-items-center gap-3">
+            <img src="./assets/images/hero-community.svg" alt="Community illustration" class="rounded-3 border d-none d-sm-block" style="width:116px;height:76px;object-fit:cover;flex-shrink:0;">
+            <div>
+              <h2 class="mb-1" id="dash-welcome">Welcome back!</h2>
+              <p class="text-muted-kl mb-0" id="dash-subtitle">Loading your community activity summary...</p>
+            </div>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end kl-quick-actions">
+            <a href="./help.html" class="btn btn-sage btn-sm"><i class="bi bi-life-preserver me-1"></i>Help Exchange</a>
+            <a href="./skills.html" class="btn btn-teal btn-sm"><i class="bi bi-mortarboard me-1"></i>Skill Exchange</a>
+            <a href="./resources.html" class="btn btn-outline-sage btn-sm"><i class="bi bi-tools me-1"></i>Resources</a>
+            <a href="./messages.html" class="btn btn-outline-teal btn-sm"><i class="bi bi-chat-dots me-1"></i>Messages</a>
+            <a href="./profile.html" class="btn btn-light border btn-sm"><i class="bi bi-person-circle me-1"></i>Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="kl-stat-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small text-muted-kl fw-semibold">KindCredits Balance</div>
+                <div class="fs-2 fw-bold text-sage" id="dash-balance">0</div>
+                <small class="text-muted-kl"><span id="dash-earned">0</span> earned &bull; <span id="dash-spent">0</span> spent</small>
+              </div>
+              <div class="kl-icon-box bg-sage-soft"><i class="bi bi-coin"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kl-stat-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small text-muted-kl fw-semibold">My Help Requests</div>
+                <div class="fs-2 fw-bold text-forest" id="dash-help-count">0</div>
+                <small class="text-muted-kl"><span id="dash-assigned-count">0</span> volunteer tasks</small>
+              </div>
+              <div class="kl-icon-box bg-teal-soft"><i class="bi bi-hand-index-thumb"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kl-stat-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small text-muted-kl fw-semibold">Skill Sessions</div>
+                <div class="fs-2 fw-bold text-teal" id="dash-skill-count">0</div>
+                <small class="text-muted-kl">Learning &amp; teaching</small>
+              </div>
+              <div class="kl-icon-box bg-sage-soft"><i class="bi bi-book"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kl-stat-card h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small text-muted-kl fw-semibold">Contributions &amp; Rating</div>
+                <div class="fs-2 fw-bold text-forest" id="dash-contrib-count">0</div>
+                <small class="text-muted-kl"><i class="bi bi-star-fill text-warning"></i> <span id="dash-rating">0.0</span> avg rating</small>
+              </div>
+              <div class="kl-icon-box bg-cream-soft"><i class="bi bi-award"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Activity Columns -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <!-- Active Help & Volunteer Tasks -->
+          <div class="kl-dash-banner p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0"><i class="bi bi-life-preserver text-sage me-2"></i>Help &amp; Volunteer Activity</h5>
+              <a href="./help.html" class="small fw-semibold text-sage text-decoration-none">Manage all &rarr;</a>
+            </div>
+            <div id="dash-help-list">Loading...</div>
+          </div>
+
+          <!-- Skill & Resource Exchanges -->
+          <div class="kl-dash-banner p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0"><i class="bi bi-arrow-repeat text-teal me-2"></i>Skill &amp; Resource Exchanges</h5>
+              <div>
+                <a href="./skills.html" class="small fw-semibold text-teal text-decoration-none me-3">Skills</a>
+                <a href="./resources.html" class="small fw-semibold text-sage text-decoration-none">Resources</a>
+              </div>
+            </div>
+            <div id="dash-exchange-list">Loading...</div>
+          </div>
+
+          <!-- Recommended Opportunities -->
+          <div class="kl-card p-4">
+            <h5 class="mb-3"><i class="bi bi-compass text-sage me-2"></i>Recommended Opportunities For You</h5>
+            <div class="row g-3" id="dash-recommended-grid">Loading...</div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <!-- Recent Transactions -->
+          <div class="kl-dash-banner p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0"><i class="bi bi-wallet2 text-sage me-2"></i>Recent Credits</h5>
+              <a href="./wallet.html" class="small fw-semibold text-sage text-decoration-none">Wallet &rarr;</a>
+            </div>
+            <div id="dash-tx-list">Loading...</div>
+          </div>
+
+          <!-- Recent Notifications -->
+          <div class="kl-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0"><i class="bi bi-bell text-teal me-2"></i>Notifications</h5>
+              <button class="btn btn-sm btn-link text-sage p-0 text-decoration-none" id="dash-mark-read">Mark all read</button>
+            </div>
+            <div id="dash-notif-list">Loading...</div>
+          </div>
+
+          <!-- Saved Bookmarks -->
+          <div class="kl-card p-4">
+            <h5 class="mb-3"><i class="bi bi-bookmark-heart text-sage me-2"></i>Saved Bookmarks</h5>
+            <div id="dash-bookmarks-list">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

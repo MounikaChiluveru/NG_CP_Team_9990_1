@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <style>
+    .kl-chat-shell { height: calc(100vh - 210px); min-height: 480px; }
+    .kl-chat-list { max-height: 100%; overflow-y: auto; }
+    .kl-chat-thread { flex: 1 1 auto; overflow-y: auto; background: #fbf9f4; }
+    .kl-msg-bubble { max-width: 78%; border-radius: 14px; padding: 0.65rem 0.9rem; }
+    .kl-msg-mine { background: var(--kl-sage); color: #fff; border-bottom-right-radius: 4px; }
+    .kl-msg-theirs { background: #fff; border: 1px solid var(--kl-border); border-bottom-left-radius: 4px; }
+    .kl-conv-item.active { background-color: var(--kl-sage-light); border-left: 4px solid var(--kl-sage); }
+  </style>
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="mb-0"><i class="bi bi-chat-dots text-sage me-2"></i>Messages</h2>
+          <small class="text-muted-kl">Private one-to-one conversations with your KindLink exchange partners.</small>
+        </div>
+      </div>
+
+      <div class="kl-card overflow-hidden">
+        <div class="row g-0 kl-chat-shell">
+          <!-- Conversations Sidebar -->
+          <div class="col-md-4 border-end d-flex flex-column h-100">
+            <div class="p-3 border-bottom bg-light fw-bold small d-flex justify-content-between align-items-center">
+              <span>Conversations</span>
+              <button class="btn btn-sm btn-link text-sage p-0 text-decoration-none" id="btn-refresh-chats"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+            </div>
+            <div id="chat-conv-list" class="kl-chat-list list-group list-group-flush">
+              <div class="p-4 text-center text-muted small">Loading conversations...</div>
+            </div>
+          </div>
+
+          <!-- Active Chat Thread -->
+          <div class="col-md-8 d-flex flex-column h-100">
+            <div id="chat-header" class="p-3 border-bottom bg-white d-none justify-content-between align-items-center gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <div id="chat-partner-avatar"></div>
+                <div>
+                  <a href="#" id="chat-partner-name" class="fw-bold text-forest text-decoration-none"></a>
+                  <div class="small text-muted-kl" id="chat-partner-role"></div>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" id="chat-report-btn" title="Report User"><i class="bi bi-flag"></i> Report</button>
+                <button class="btn btn-sm btn-outline-danger" id="chat-block-btn"><i class="bi bi-slash-circle"></i> Block</button>
+              </div>
+            </div>
+
+            <div id="chat-messages-box" class="kl-chat-thread p-3 d-flex flex-column gap-2">
+              <div class="m-auto text-center text-muted p-4">
+                <i class="bi bi-chat-square-heart fs-1 text-sage d-block mb-2"></i>
+                <div class="fw-semibold">Select a conversation or start one from a Profile, Skill, Help, or Resource listing.</div>
+              </div>
+            </div>
+
+            <div id="chat-blocked-banner" class="alert alert-warning rounded-0 mb-0 py-2 small d-none"></div>
+
+            <form id="chat-send-form" class="p-3 border-top bg-white d-none">
+              <div id="chat-attach-preview" class="d-none mb-2 small text-sage fw-semibold"></div>
+              <div class="input-group">
+                <label class="btn btn-light border" title="Attach image (PNG/JPG/WEBP, max 5MB)">
+                  <i class="bi bi-image"></i>
+                  <input type="file" id="chat-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                </label>
+                <input type="text" id="chat-msg-input" class="form-control" maxlength="1500" placeholder="Type your message...">
+                <button type="submit" class="btn btn-sage" id="chat-send-btn"><i class="bi bi-send me-1"></i>Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/messages.js"></script>
+</body>
+</html>

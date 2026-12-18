@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" fill="none">
+  <rect width="260" height="160" fill="#eef5f0"/>
+  <circle cx="48" cy="38" r="20" fill="#fff4db"/>
+  <circle cx="218" cy="124" r="26" fill="#d7ebe8"/>
+  <!-- Shared toolbox -->
+  <g transform="translate(68,46)">
+    <path d="M40 16V8C40 4.5 43 2 47 2H77C81 2 84 4.5 84 8V16" stroke="#243b2f" stroke-width="5" stroke-linecap="round"/>
+    <rect x="12" y="16" width="100" height="62" rx="12" fill="#5c7a67"/>
+    <rect x="12" y="34" width="100" height="10" fill="#476351"/>
+    <rect x="52" y="30" width="20" height="18" rx="4" fill="#fff4db"/>
+    <!-- Wrench & book peeking out -->
+    <rect x="26" y="4" width="18" height="14" rx="3" fill="#45827c"/>
+    <circle cx="94" cy="10" r="7" fill="#e9b949"/>
+  </g>
+  <!-- Little potted leaf beside box -->
+  <path d="M204 106H226L222 126H208L204 106Z" fill="#d98b6c"/>
+  <ellipse cx="210" cy="96" rx="8" ry="5" transform="rotate(-25 210 96)" fill="#5c7a67"/>
+  <ellipse cx="220" cy="96" rx="8" ry="5" transform="rotate(25 220 96)" fill="#45827c"/>
+</svg>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KindLink — Community Help, Skill &amp; Resource Exchange</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="kl-hero kl-fade-in">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-7">
+            <span class="badge rounded-pill bg-sage-soft px-3 py-2 mb-3 fw-semibold">
+              <i class="bi bi-stars me-1 text-teal"></i> Give Kindness. Learn Skills. Share Resources.
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="line-height:1.18;">A Community Where Everyone Is Both a Giver and a Receiver</h1>
+            <p class="lead text-muted-kl mb-4">
+              KindLink connects neighbors and students to exchange practical help, peer-to-peer skills, and everyday tools—rewarded through transparent <strong>KindCredits</strong>.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="./register.html" id="hero-cta-primary" class="btn btn-sage btn-lg px-4">Get Started (25 Free Credits)</a>
+              <a href="./help.html" class="btn btn-outline-sage btn-lg px-4">Explore Exchanges</a>
+            </div>
+            <!-- Global Search + Voice Search Bar -->
+            <div class="kl-card p-3">
+              <form id="home-search-form" class="row g-2 align-items-center">
+                <div class="col-sm-4 col-md-3">
+                  <select id="home-search-module" class="form-select">
+                    <option value="help">Help Requests</option>
+                    <option value="skills">Skill Exchange</option>
+                    <option value="resources">Resources</option>
+                  </select>
+                </div>
+                <div class="col-sm-8 col-md-6">
+                  <div class="input-group">
+                    <input type="text" id="home-search-input" class="form-control" placeholder="Search help, skills, or tools...">
+                    <button type="button" id="home-voice-btn" class="btn btn-outline-sage" title="Search by Voice">
+                      <i class="bi bi-mic-fill me-1"></i><span class="d-none d-md-inline">Voice</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-3 d-grid">
+                  <button type="submit" class="btn btn-teal"><i class="bi bi-search me-1"></i>Search</button>
+                </div>
+              </form>
+              <div id="home-voice-status" class="d-none"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <img src="./assets/images/hero-community.svg" alt="Illustrated neighborhood sharing books, plants, and helping hands" class="kl-hero-illus kl-float-gentle mb-3">
+            <div class="kl-card p-3 p-sm-4">
+              <h5 class="mb-3"><i class="bi bi-coin text-warning me-2"></i>How KindCredits Work</h5>
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="kl-icon-box bg-sage-soft"><i class="bi bi-hand-thumbs-up"></i></div>
+                <div>
+                  <div class="fw-bold small">Earn by Contributing</div>
+                  <small class="text-muted-kl">Help neighbors (+10), teach skills (+15), or lend tools (+10) to grow your balance.</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="kl-icon-box bg-teal-soft"><i class="bi bi-arrow-left-right"></i></div>
+                <div>
+                  <div class="fw-bold small">Spend When You Need</div>
+                  <small class="text-muted-kl">Post help requests (-5), book skill sessions (-10), or borrow items (-5).</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <div class="kl-icon-box bg-cream-soft"><i class="bi bi-shield-check"></i></div>
+                <div>
+                  <div class="fw-bold small">Verified Completion</div>
+                  <small class="text-muted-kl">Credits are awarded only after mutual completion confirmation in MySQL.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Community Metrics -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-3 text-center" id="home-stats-row">
+          <div class="col-6 col-md-3">
+            <div class="kl-stat-card">
+              <div class="fs-3 fw-bold text-sage" id="stat-users">—</div>
+              <div class="small text-muted-kl">Community Members</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kl-stat-card">
+              <div class="fs-3 fw-bold text-teal" id="stat-help">—</div>
+              <div class="small text-muted-kl">Help Requests</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kl-stat-card">
+              <div class="fs-3 fw-bold text-sage" id="stat-resources">—</div>
+              <div class="small text-muted-kl">Shared Resources</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kl-stat-card">
+              <div class="fs-3 fw-bold text-teal" id="stat-credits">—</div>
+              <div class="small text-muted-kl">KindCredits Circulated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Core Modules -->
+    <section class="py-4">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2>Three Interconnected Exchange Modules</h2>
+          <p class="text-muted-kl">Choose how you want to contribute or get support today.</p>
+        </div>
+        <div class="row g-4 kl-fade-in">
+          <div class="col-md-4">
+            <div class="kl-card kl-card-hover h-100 p-4 d-flex flex-column">
+              <img src="./assets/images/illus-help-hands.svg" alt="Helping hands and plant illustration" class="rounded-3 mb-3 w-100" style="height:120px;object-fit:cover;">
+              <h4>1. Help Exchange</h4>
+              <p class="text-muted-kl flex-grow-1">Request practical everyday assistance or volunteer to help neighbors with errands, repairs, study support, and tech troubleshooting.</p>
+              <a href="./help.html" class="btn btn-outline-sage mt-2">Browse Help Requests <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kl-card kl-card-hover h-100 p-4 d-flex flex-column">
+              <img src="./assets/images/illus-skill-books.svg" alt="Books and learning illustration" class="rounded-3 mb-3 w-100" style="height:120px;object-fit:cover;">
+              <h4>2. Skill Exchange</h4>
+              <p class="text-muted-kl flex-grow-1">Offer skills you can teach—from Java and Figma to music or gardening—and book 1-on-1 learning sessions using KindCredits.</p>
+              <a href="./skills.html" class="btn btn-outline-teal mt-2">Browse Skills <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kl-card kl-card-hover h-100 p-4 d-flex flex-column">
+              <img src="./assets/images/illus-resource-tools.svg" alt="Shared toolbox and plant illustration" class="rounded-3 mb-3 w-100" style="height:120px;object-fit:cover;">
+              <h4>3. Tool &amp; Resource Exchange</h4>
+              <p class="text-muted-kl flex-grow-1">Borrow books, electronics, calculators, or household tools instead of buying new—and earn credits by lending items safely.</p>
+              <a href="./resources.html" class="btn btn-outline-sage mt-2">Browse Resources <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Community Preview -->
+    <section class="py-4">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mb-0">Latest Community Opportunities</h3>
+          <a href="./help.html" class="small fw-semibold text-sage text-decoration-none">View all &rarr;</a>
+        </div>
+        <div class="row g-3" id="home-preview-grid">
+          <div class="col-12 text-center py-4 text-muted">Loading live opportunities...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/voice-search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initLayout('home');
+      initVoiceSearch({
+        inputId: 'home-search-input',
+        buttonId: 'home-voice-btn',
+        statusId: 'home-voice-status'
+      });
+      document.getElementById('home-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mod = document.getElementById('home-search-module').value;
+        const kw = document.getElementById('home-search-input').value.trim();
+        const page = mod === 'skills' ? './skills.html' : mod === 'resources' ? './resources.html' : './help.html';
+        window.location.href = kw ? `${page}?q=${encodeURIComponent(kw)}` : page;
+      });
+      if (AuthStorage.isLoggedIn()) {
+        const cta = document.getElementById('hero-cta-primary');
+        if (cta) {
+          cta.href = './dashboard.html';
+          cta.textContent = 'Go to My Dashboard';
+        }
+      }
+
+      try {
+        const stats = await apiFetch('/public/stats');
+        document.getElementById('stat-users').textContent = stats.totalUsers;
+        document.getElementById('stat-help').textContent = stats.totalHelpRequests;
+        document.getElementById('stat-resources').textContent = stats.totalResourceListings;
+        document.getElementById('stat-credits').textContent = stats.totalCreditsDistributed;
+      } catch {}
+
+      try {
+        const [helps, skills, resources] = await Promise.all([
+          apiFetch('/help-requests?status=OPEN'),
+          apiFetch('/skills'),
+          apiFetch('/resources?availableOnly=true')
+        ]);
+        const grid = document.getElementById('home-preview-grid');
+        const cards = [];
+
+        helps.slice(0, 2).forEach(h => {
+          cards.push(`
+            <div class="col-md-4">
+              <div class="kl-card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="badge bg-sage-soft text-forest">Help Request</span>
+                  <span class="badge-status status-${h.status}">${h.status}</span>
+                </div>
+                <h6 class="fw-bold">${escapeHtml(h.title)}</h6>
+                <p class="small text-muted-kl flex-grow-1">${escapeHtml(h.description.slice(0, 100))}...</p>
+                <div class="d-flex justify-content-between align-items-center small pt-2 border-top">
+                  <span><i class="bi bi-geo-alt me-1"></i>${escapeHtml(h.location)}</span>
+                  <a href="./help.html" class="fw-semibold text-sage text-decoration-none">View</a>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+
+        skills.slice(0, 2).forEach(s => {
+          cards.push(`
+            <div class="col-md-4">
+              <div class="kl-card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="badge bg-teal-soft text-teal">Skill Offer</span>
+                  <span class="small fw-semibold text-muted">${escapeHtml(s.proficiencyLevel)}</span>
+                </div>
+                <h6 class="fw-bold">${escapeHtml(s.title)}</h6>
+                <p class="small text-muted-kl flex-grow-1">${escapeHtml(s.description.slice(0, 100))}...</p>
+                <div class="d-flex justify-content-between align-items-center small pt-2 border-top">
+                  <span><i class="bi bi-person me-1"></i>${escapeHtml(s.teacherName)}</span>
+                  <a href="./skills.html" class="fw-semibold text-teal text-decoration-none">Book</a>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+
+        resources.slice(0, 2).forEach(r => {
+          cards.push(`
+            <div class="col-md-4">
+              <div class="kl-card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="badge bg-sage-soft text-forest">Resource</span>
+                  <span class="badge-status status-AVAILABLE">Available</span>
+                </div>
+                <h6 class="fw-bold">${escapeHtml(r.title)}</h6>
+                <p class="small text-muted-kl flex-grow-1">${escapeHtml(r.description.slice(0, 100))}...</p>
+                <div class="d-flex justify-content-between align-items-center small pt-2 border-top">
+                  <span><i class="bi bi-geo-alt me-1"></i>${escapeHtml(r.location)}</span>
+                  <a href="./resources.html" class="fw-semibold text-sage text-decoration-none">Borrow</a>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+
+        grid.innerHTML = cards.length ? cards.join('') : '<div class="col-12"><div class="kl-empty-state">No open listings yet. Be the first to post!</div></div>';
+      } catch {
+        document.getElementById('home-preview-grid').innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

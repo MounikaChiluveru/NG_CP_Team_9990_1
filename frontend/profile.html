@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="kl-card p-4 text-center mb-4">
+            <div id="prof-avatar-box" class="mb-3 d-flex justify-content-center"></div>
+            <h4 id="prof-name" class="mb-0">Loading...</h4>
+            <div class="small text-teal fw-semibold mb-1" id="prof-username"></div>
+            <div class="small text-muted-kl mb-3" id="prof-role-loc"></div>
+
+            <div class="d-flex justify-content-center flex-wrap gap-2 small mb-3">
+              <span class="badge bg-sage-soft text-forest"><i class="bi bi-coin text-warning me-1"></i><strong id="prof-credits">0</strong> Credits</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-star-fill text-warning me-1"></i><strong id="prof-rating">0.0</strong> (<span id="prof-rev-count">0</span>)</span>
+              <span class="badge bg-teal-soft text-teal"><i class="bi bi-award me-1"></i><strong id="prof-contrib">0</strong> completed</span>
+            </div>
+
+            <div id="avatar-preview-actions" class="d-none mb-2">
+              <div class="small text-sage fw-semibold mb-2">Preview ready — click Save Photo to apply</div>
+              <div class="d-flex justify-content-center gap-2">
+                <button type="button" id="btn-save-avatar" class="btn btn-sm btn-sage"><i class="bi bi-check-lg me-1"></i>Save Photo</button>
+                <button type="button" id="btn-cancel-avatar" class="btn btn-sm btn-light border">Cancel</button>
+              </div>
+            </div>
+
+            <form id="avatar-form" class="d-flex justify-content-center flex-wrap gap-2 mt-2">
+              <label class="btn btn-sm btn-outline-sage mb-0">
+                <i class="bi bi-camera me-1"></i>Choose Photo
+                <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+              <button type="button" id="btn-remove-avatar" class="btn btn-sm btn-outline-danger d-none">
+                <i class="bi bi-trash me-1"></i>Remove
+              </button>
+            </form>
+            <div class="text-muted mt-2" style="font-size:0.75rem">PNG, JPG, or WEBP up to 5 MB.</div>
+            <div class="mt-3 pt-3 border-top d-grid">
+              <a href="./messages.html" class="btn btn-sm btn-sage"><i class="bi bi-chat-dots me-1"></i>Open My Messages</a>
+            </div>
+          </div>
+
+          <div class="kl-card p-4 mb-4">
+            <h5 class="mb-3"><i class="bi bi-star text-warning me-2"></i>Reviews Received</h5>
+            <div id="prof-reviews">Loading...</div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="kl-card p-4 mb-4">
+            <h5 class="mb-3"><i class="bi bi-person-gear text-sage me-2"></i>Profile Settings</h5>
+            <form id="profile-form">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Full Name</label>
+                  <input type="text" id="p-fullname" class="form-control" minlength="2" maxlength="100" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Username</label>
+                  <input type="text" id="p-username" class="form-control" maxlength="60" placeholder="e.g., aanya_sharma">
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Email</label>
+                  <input type="email" id="p-email" class="form-control" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Location (Optional)</label>
+                  <input type="text" id="p-location" class="form-control" placeholder="e.g., Greenwood District">
+                  <small class="text-muted">Use neighborhood/city only; phone numbers remain private.</small>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Languages Spoken</label>
+                  <input type="text" id="p-languages" class="form-control" placeholder="e.g., English, Hindi, Spanish">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Availability</label>
+                  <input type="text" id="p-availability" class="form-control" placeholder="e.g., Weekdays after 5 PM & Weekends">
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Skills I Can Teach</label>
+                  <input type="text" id="p-skills-teach" class="form-control" placeholder="e.g., Java, Spring Boot, Sketching">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Skills I Want to Learn</label>
+                  <input type="text" id="p-skills-wanted" class="form-control" placeholder="e.g., Figma, Guitar, Spanish">
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Phone (Private, Optional)</label>
+                  <input type="text" id="p-phone" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Experience Level / Background</label>
+                  <input type="text" id="p-experience" class="form-control" placeholder="e.g., 3 years Java tutoring & community mentoring">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Teaching Portfolio Summary (Optional)</label>
+                <textarea id="p-portfolio" class="form-control" rows="2" maxlength="1000" placeholder="Highlight workshops, projects, or mentoring topics you have taught..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">About Me</label>
+                <textarea id="p-bio" class="form-control" rows="3" maxlength="600" placeholder="Introduce yourself, your interests, and how you like to collaborate..."></textarea>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="p-volunteer">
+                <label class="form-check-label fw-semibold" for="p-volunteer">Available as a community volunteer</label>
+              </div>
+              <button type="submit" class="btn btn-sage">Save Profile Changes</button>
+            </form>
+          </div>
+
+          <div class="kl-card p-4 mb-4">
+            <h5 class="mb-2"><i class="bi bi-patch-check text-teal me-2"></i>Teaching Certificate / Credential (Optional)</h5>
+            <p class="small text-muted-kl mb-3">Upload a certificate or credential (PNG, JPG, WEBP, or PDF up to 5 MB) to build trust in Skill Exchange.</p>
+            <div id="cert-status-box" class="mb-3 small text-muted">No certificate uploaded yet.</div>
+            <div class="d-flex flex-wrap gap-2">
+              <label class="btn btn-sm btn-outline-sage mb-0">
+                <i class="bi bi-upload me-1"></i>Upload Certificate
+                <input type="file" id="cert-file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
+              </label>
+              <button type="button" id="btn-remove-cert" class="btn btn-sm btn-outline-danger d-none"><i class="bi bi-trash me-1"></i>Remove Certificate</button>
+            </div>
+          </div>
+
+          <div class="kl-card p-4">
+            <h5 class="mb-3"><i class="bi bi-key text-teal me-2"></i>Change Password</h5>
+            <form id="password-form">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Current Password</label>
+                  <input type="password" id="pwd-current" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">New Password (min 6 chars)</label>
+                  <input type="password" id="pwd-new" class="form-control" minlength="6" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-teal">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+</html>

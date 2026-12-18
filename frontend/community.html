@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Feed &amp; Impact — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="mb-1"><i class="bi bi-people-fill text-sage me-2"></i>Community Feed &amp; Impact</h2>
+        <p class="text-muted-kl mb-0">Verified community impact metrics from MySQL and public stories shared by members.</p>
+      </div>
+
+      <!-- Verified Community Impact Dashboard -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="kl-stat-card text-center">
+            <div class="fs-2 fw-bold text-sage" id="imp-help">0</div>
+            <div class="small text-muted-kl">Help Exchanges Completed</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kl-stat-card text-center">
+            <div class="fs-2 fw-bold text-teal" id="imp-skills">0</div>
+            <div class="small text-muted-kl">Skills Shared</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kl-stat-card text-center">
+            <div class="fs-2 fw-bold text-sage" id="imp-resources">0</div>
+            <div class="small text-muted-kl">Resources Exchanged</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kl-stat-card text-center">
+            <div class="fs-2 fw-bold text-forest" id="imp-credits">0</div>
+            <div class="small text-muted-kl">KindCredits Earned &bull; <span id="imp-spent">0</span> Spent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Share Public Community Update -->
+        <div class="col-lg-4">
+          <div class="kl-card p-4 mb-4">
+            <h5 class="mb-2"><i class="bi bi-megaphone text-teal me-2"></i>Share a Community Update</h5>
+            <p class="small text-muted-kl mb-3">Celebrate a skill you taught/learned or a helpful exchange. Private details are never shared automatically.</p>
+            <form id="community-post-form">
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Category</label>
+                <select id="cp-category" class="form-select">
+                  <option value="HELP_COMPLETED">Help Completed</option>
+                  <option value="SKILL_TAUGHT">Skill Taught</option>
+                  <option value="SKILL_LEARNED">Skill Learned</option>
+                  <option value="RESOURCE_SHARED">Resource Shared</option>
+                  <option value="COMMUNITY_STORY" selected>Community Experience</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Headline</label>
+                <input type="text" id="cp-title" class="form-control" minlength="3" maxlength="140" placeholder="e.g., Great weekend Java mentoring session!" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Story / Experience</label>
+                <textarea id="cp-content" class="form-control" rows="4" minlength="10" maxlength="1000" placeholder="Share how KindLink helped you connect..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-sage w-100" id="cp-submit-btn">Post Update</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Public Community Feed -->
+        <div class="col-lg-8">
+          <div class="kl-card p-4">
+            <h5 class="mb-3">Recent Community Stories</h5>
+            <div id="community-feed-list">Loading community updates...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/community.js"></script>
+</body>
+</html>

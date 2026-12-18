@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KindCredits Wallet — KindLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/kindlink-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+  <div id="kl-navbar-slot"></div>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="mb-1"><i class="bi bi-wallet2 text-sage me-2"></i>KindCredits Wallet</h2>
+        <p class="text-muted-kl mb-0">Transparent ledger of every credit earned and spent across the KindLink community.</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="kl-stat-card">
+            <div class="small text-muted-kl fw-semibold">Current Available Balance</div>
+            <div class="display-6 fw-bold text-sage" id="w-balance">0</div>
+            <small class="text-muted-kl">KindCredits</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="kl-stat-card">
+            <div class="small text-muted-kl fw-semibold">Total Credits Earned</div>
+            <div class="display-6 fw-bold text-success" id="w-earned">0</div>
+            <small class="text-muted-kl">Including starter bonus &amp; rewards</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="kl-stat-card">
+            <div class="small text-muted-kl fw-semibold">Total Credits Spent</div>
+            <div class="display-6 fw-bold text-teal" id="w-spent">0</div>
+            <small class="text-muted-kl">Requests, skill bookings &amp; loans</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="kl-card p-4">
+            <h5 class="mb-3">Transaction History</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light small">
+                  <tr>
+                    <th>Date &amp; Time</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="w-tx-body">
+                  <tr><td colspan="5" class="text-center text-muted py-4">Loading transactions...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="kl-card p-4">
+            <h5 class="mb-3"><i class="bi bi-sliders text-teal me-2"></i>Current Credit Rules</h5>
+            <p class="small text-muted-kl">Configured by platform administrators and enforced server-side.</p>
+            <div id="w-rules-list" class="small">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="kl-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/wallet.js"></script>
+</body>
+</html>
